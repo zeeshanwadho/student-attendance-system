@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <h2>AttendEase</h2>
+        <p class="subtitle">Student Attendance System</p>
+
+        <nav>
+            <button class="nav-btn active" onclick="showPage('dashboard', this)">🏠 Dashboard</button>
+            <button class="nav-btn" onclick="showPage('students', this)">👨‍🎓 Students</button>
+            <button class="nav-btn" onclick="showPage('attendance', this)">📋 Attendance</button>
+            <button class="nav-btn" onclick="showPage('reports', this)">📊 Reports</button>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1 id="pageTitle">Dashboard</h1>
+            <span id="today"></span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <h2>Overview</h2>
+            <div class="cards">
+                <div class="card"><span>Total Students</span><h2 id="totalStudents">0</h2></div>
+                <div class="card"><span>Present Today</span><h2 id="presentToday">0</h2></div>
+                <div class="card"><span>Absent Today</span><h2 id="absentToday">0</h2></div>
+                <div class="card"><span>Attendance Rate</span><h2 id="attendanceRate">0%</h2></div>
+            </div>
+
+            <div class="panel">
+                <h3>Today's Attendance</h3>
+                <p id="dashboardMessage">Add students to get started.</p>
+                <div class="progress"><div id="progressBar"></div></div>
+            </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="page">
+            <div class="panel">
+                <h2>Add Student</h2>
+                <form id="studentForm">
+                    <input id="roll" placeholder="Roll Number" required>
+                    <input id="name" placeholder="Student Name" required>
+                    <input id="section" placeholder="Section">
+                    <button class="primary" type="submit">Add Student</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Student List</h2>
+                    <input id="studentSearch" placeholder="Search students..." oninput="renderStudents()">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Mark Attendance</h2>
+                    <input type="date" id="attendanceDate">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="attendanceTable"></tbody>
+                    </table>
+                </div>
+                <button class="primary" onclick="saveAttendance()">Save Attendance</button>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page">
+            <div class="panel">
+                <h2>Attendance Report</h2>
+                <div class="report-controls">
+                    <label>Date: <input type="date" id="reportDate"></label>
+                    <button class="primary" onclick="generateReport()">Generate Report</button>
+                    <button onclick="window.print()">Print Report</button>
+                </div>
+                <div id="reportSummary"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="reportTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
